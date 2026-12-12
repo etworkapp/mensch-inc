@@ -1,13 +1,15 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Check, ChevronDown, Copy, FileText, Mail } from 'lucide-react';
 import {
   COMPANY_FAQ,
   COMPANY_IDENTITY,
   type LegalDocKey,
 } from '../data/companyData';
+import type { PrefilledScope } from './EngagementSection';
 
 interface ContactSectionProps {
   onOpenLegal: (doc: LegalDocKey) => void;
+  prefilledScope?: PrefilledScope | null;
 }
 
 interface InquiryFormState {
@@ -39,7 +41,10 @@ const INQUIRY_TYPES = [
   'Compliance, Security & Press',
 ];
 
-export function ContactSection({ onOpenLegal }: ContactSectionProps) {
+export function ContactSection({
+  onOpenLegal,
+  prefilledScope,
+}: ContactSectionProps) {
   const [form, setForm] = useState<InquiryFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitted, setSubmitted] = useState<InquiryFormState | null>(null);
@@ -47,6 +52,17 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    if (!prefilledScope) return;
+    setSubmitted(null);
+    setSubmitError(null);
+    setForm((prev) => ({
+      ...prev,
+      inquiryType: prefilledScope.inquiryType,
+      message: prefilledScope.message,
+    }));
+  }, [prefilledScope]);
 
   const validate = (values: InquiryFormState): InquiryErrors => {
     const next: InquiryErrors = {};
@@ -147,7 +163,7 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
 
   return (
     <section id="contact" className="py-20 sm:py-24">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Official Direct Email + Corporate Inquiry Form */}
           <div className="lg:col-span-6">

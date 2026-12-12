@@ -88,7 +88,7 @@ export function GovernanceSection() {
 
   return (
     <section id="governance" className="py-20 sm:py-24 border-b border-white/[0.08]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section Header */}
         <div className="max-w-2xl mb-12">
           <p className="text-sm font-semibold text-[#EF4444] mb-3">

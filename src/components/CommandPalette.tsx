@@ -110,15 +110,39 @@ export function CommandPalette({
         },
       },
       {
+        id: 'nav-stack',
+        group: 'Navigation',
+        label: 'Technology Stack & Systems Matrix',
+        hint: '#stack',
+        keywords: 'kotlin android react typescript vite devsecops stack',
+        icon: 'nav',
+        action: () => {
+          onClose();
+          onNavigate('stack');
+        },
+      },
+      {
         id: 'nav-portfolio',
         group: 'Navigation',
-        label: 'Product Portfolio & Google Play Registry',
+        label: 'Product Portfolio, Case Studies & Engineering Briefs',
         hint: '#portfolio',
-        keywords: 'one document pdf analyzer play console apps',
+        keywords: 'one document pdf analyzer play console apps briefs journal',
         icon: 'nav',
         action: () => {
           onClose();
           onNavigate('portfolio');
+        },
+      },
+      {
+        id: 'nav-engagement',
+        group: 'Navigation',
+        label: 'Engagement Models & Scope Planner',
+        hint: '#engagement',
+        keywords: 'pricing retainer discovery audit scope blueprint',
+        icon: 'nav',
+        action: () => {
+          onClose();
+          onNavigate('engagement');
         },
       },
       {

@@ -26,14 +26,14 @@ export function HeroSection({
       {/* Subtle Dark Mode 2.0 Architectural Grid & Crimson Ambient Horizon */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-architectural-grid [mask-image:radial-gradient(ellipse_75%_65%_at_50%_15%,#000_25%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-architectural-grid [mask-image:radial-gradient(ellipse_95%_75%_at_50%_15%,#000_35%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[920px] h-[460px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(220,38,38,0.14)_0%,rgba(127,29,29,0.05)_45%,transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[1440px] h-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(220,38,38,0.14)_0%,rgba(127,29,29,0.05)_50%,transparent_80%)] blur-2xl"
       />
 
-      <div className="relative max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="relative w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Balanced 2-Column Executive Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Company Identity Column */}

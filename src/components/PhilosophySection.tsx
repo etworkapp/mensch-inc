@@ -3,7 +3,7 @@ import { COMPANY_PILLARS, ENGINEERING_BENCHMARKS } from '../data/companyData';
 export function PhilosophySection() {
   return (
     <section id="philosophy" className="py-20 sm:py-24 border-b border-white/[0.08]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Executive Thesis & Mission Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-white/[0.08]">
           <div className="lg:col-span-5">

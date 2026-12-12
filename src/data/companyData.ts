@@ -40,6 +40,41 @@ export interface SectorSolution {
   outcome: string;
 }
 
+export interface TechStackDomain {
+  id: 'mobile' | 'web' | 'document' | 'devsecops';
+  label: string;
+  headline: string;
+  description: string;
+  layers: {
+    name: string;
+    role: string;
+    rationale: string;
+  }[];
+}
+
+export interface EngagementModel {
+  index: string;
+  title: string;
+  cadence: string;
+  bestFor: string;
+  summary: string;
+  deliverables: string[];
+}
+
+export interface EngineeringBrief {
+  id: string;
+  index: string;
+  category: string;
+  readTime: string;
+  publishedDate: string;
+  title: string;
+  abstract: string;
+  sections: {
+    heading: string;
+    body: string;
+  }[];
+}
+
 export interface PortfolioProduct {
   id: string;
   name: string;
@@ -49,6 +84,11 @@ export interface PortfolioProduct {
   platform: string;
   lastUpdated: string;
   summary: string;
+  caseStudy?: {
+    challenge: string;
+    architecture: string;
+    outcome: string;
+  };
   details: string[];
   metrics?: {
     label: string;
@@ -243,6 +283,125 @@ export const ENGINEERING_DIVISIONS: EngineeringDivision[] = [
   },
 ];
 
+export const TECH_STACK_DOMAINS: TechStackDomain[] = [
+  {
+    id: 'mobile',
+    label: 'Mobile & Android',
+    headline: 'Native Android systems built for hardware longevity',
+    description:
+      'We standardize on modern Android architecture and compact packaging so applications stay fast on entry-level hardware and razor-sharp on flagship displays.',
+    layers: [
+      {
+        name: 'Kotlin & Android SDK (API 26–35)',
+        role: 'Core Application Runtime',
+        rationale: 'Null-safe concurrency, structured coroutines, and full Android 15 compliance.',
+      },
+      {
+        name: 'Android App Bundles (AAB)',
+        role: 'Optimized Binary Delivery',
+        rationale: 'ABI and screen-density splitting keeps download footprints lean across devices.',
+      },
+      {
+        name: 'Storage Access Framework (SAF)',
+        role: 'Scoped File Access',
+        rationale: 'Reads only user-selected URIs without broad, intrusive legacy storage permissions.',
+      },
+      {
+        name: 'Hardware Canvas & Tile Rendering',
+        role: 'Graphics & Viewport Pipeline',
+        rationale: 'Bounded LRU tile caches prevent out-of-memory crashes on dense multi-page documents.',
+      },
+    ],
+  },
+  {
+    id: 'document',
+    label: 'Document & Data Systems',
+    headline: 'Deterministic local parsing & instant text intelligence',
+    description:
+      'Instead of shipping confidential PDFs to remote APIs, Mensch Inc engineers compact on-device parsing engines that extract structure, outlines, and search indexes in milliseconds.',
+    layers: [
+      {
+        name: 'PDF 1.4 – 2.0 Structural Parser',
+        role: 'Binary & Trailer Auditing',
+        rationale: 'Inspects cross-reference tables, page trees, encryption flags, and Info dictionaries.',
+      },
+      {
+        name: 'In-Memory Lexical Tokenizer',
+        role: 'Search & Frequency Engine',
+        rationale: 'Enables cross-page phrase lookup, reading-time estimation, and keyword density metrics.',
+      },
+      {
+        name: 'Local-First Persistence Layer',
+        role: 'Zero-Cloud State Ownership',
+        rationale: 'Works reliably in air-gapped environments, flights, and restricted corporate networks.',
+      },
+      {
+        name: 'Cryptographic Integrity Checks',
+        role: 'File Verification Pipeline',
+        rationale: 'Deterministic local checksums and read-only inspection prevent accidental file mutation.',
+      },
+    ],
+  },
+  {
+    id: 'web',
+    label: 'Frontend & Web Systems',
+    headline: 'High-contrast executive web platforms & documentation',
+    description:
+      'Our web architecture follows the same minimalism as our mobile products: type-safe TypeScript, zero bloated runtime frameworks, and WCAG AA accessibility.',
+    layers: [
+      {
+        name: 'TypeScript & React 19',
+        role: 'Modular Component Architecture',
+        rationale: 'Strict static typing catches integration regressions prior to deployment.',
+      },
+      {
+        name: 'Vite & Tailwind CSS v4',
+        role: 'Build & Design Token System',
+        rationale: 'Sub-second production bundling with disciplined dark-surface tonal elevation.',
+      },
+      {
+        name: 'Compositor-Only Motion',
+        role: 'Interactive Polish',
+        rationale: 'Animations restricted to transform and opacity with full reduced-motion compliance.',
+      },
+      {
+        name: 'Static Edge & GitHub Pages CI',
+        role: 'Zero-Ops Web Hosting',
+        rationale: 'Automated HTTPS builds with verified Search Console ownership and standalone legal routes.',
+      },
+    ],
+  },
+  {
+    id: 'devsecops',
+    label: 'DevSecOps & Play Governance',
+    headline: 'Repeatable release gates & compliance verification',
+    description:
+      'Top software organizations treat release engineering as a core product feature. Every build is signed, audited, and promoted through explicit Play Console stages.',
+    layers: [
+      {
+        name: 'Google Play App Signing',
+        role: 'Cryptographic Key Custody',
+        rationale: 'Ensures verifiable APK/AAB signatures and protects release keys across app updates.',
+      },
+      {
+        name: 'Staged Track Promotion',
+        role: 'Internal -> Closed -> Production',
+        rationale: 'Isolates regressions in early cohorts before exposing builds to public users.',
+      },
+      {
+        name: 'Android Vitals Profiling',
+        role: 'Runtime Stability Auditing',
+        rationale: 'Tracks cold startup time, slow rendering frames, crashes, and ANR thresholds.',
+      },
+      {
+        name: 'GitHub Actions Automation',
+        role: 'Continuous Build Pipelines',
+        rationale: 'Reproducible builds and strict TypeScript verification on every commit to main.',
+      },
+    ],
+  },
+];
+
 export const SECTOR_SOLUTIONS: SectorSolution[] = [
   {
     index: '01.',
@@ -287,6 +446,14 @@ export const PORTFOLIO_PRODUCTS: PortfolioProduct[] = [
     lastUpdated: '11 Dec 2026',
     summary:
       'Mensch Inc’s inaugural Android release: a fast, local-first PDF viewer and structural document analyzer engineered for crisp reading, instant text search, and metadata inspection without cloud uploads.',
+    caseStudy: {
+      challenge:
+        'Conventional mobile PDF readers either choke on large technical manuals, clutter the viewport with ad banners, or upload confidential files to third-party servers for basic analysis.',
+      architecture:
+        'Engineered a native Android rendering pipeline with bounded viewport tile caching, asynchronous PDF header/page-tree inspection, and Storage Access Framework file scoping.',
+      outcome:
+        'Deployed to Google Play Internal testing on 11 Dec 2026 with 4 verified device first opens, 0 pending policy tasks, and 100% offline execution across tested handsets.',
+    },
     details: [
       'High-speed native PDF page rendering with dark-mode ergonomics',
       'On-device structural metadata, word density, and outline analysis',
@@ -333,6 +500,136 @@ export const PORTFOLIO_PRODUCTS: PortfolioProduct[] = [
       'SHA-256 and MD5 integrity checks computed locally on device',
       'Read-only inspection of document headers and archive manifests',
       'Designed around strict minimal-permission Android guidelines',
+    ],
+  },
+];
+
+export const ENGINEERING_BRIEFS: EngineeringBrief[] = [
+  {
+    id: 'cold-start-pdf',
+    index: 'Brief 01',
+    category: 'Mobile Performance',
+    readTime: '4 min read',
+    publishedDate: 'Dec 2026',
+    title: 'Engineering Sub-600ms Cold Starts & Bounded Memory PDF Rendering on Android',
+    abstract:
+      'How viewport-first tile rasterization and lazy metadata parsing keep multi-hundred-page PDFs responsive on mid-range Android devices without out-of-memory crashes.',
+    sections: [
+      {
+        heading: '1. Why Generic Mobile Viewers Stall',
+        body: 'Many mobile PDF apps eagerly decode entire page buffers or load heavy cross-platform runtime bridges during launch. On 4 GB or 6 GB Android handsets, opening a 150-page technical schematic triggers aggressive garbage collection pauses, frame drops, or sudden OS process termination.',
+      },
+      {
+        heading: '2. Bounded LRU Tile Caching',
+        body: 'In One Document, rendering is strictly viewport-driven. Visible page tiles are rasterized first on background worker threads, stored inside a hard-capped LRU memory cache, and aggressively recycled during rapid fling gestures so peak memory never crosses safe device thresholds.',
+      },
+      {
+        heading: '3. Asynchronous Structural Indexing',
+        body: 'Document outline trees, header versions, and word-count analysis run asynchronously off the UI thread. Users begin reading page one immediately while structural analysis completes transparently in the background.',
+      },
+    ],
+  },
+  {
+    id: 'local-first-privacy',
+    index: 'Brief 02',
+    category: 'Security & Privacy',
+    readTime: '3 min read',
+    publishedDate: 'Dec 2026',
+    title: 'Zero-Upload Document Architecture: Replacing Cloud Lock-In with Scoped Local Processing',
+    abstract:
+      'Why confidential contracts, legal drafts, and engineering blueprints should never cross external network boundaries just to be searched or inspected.',
+    sections: [
+      {
+        heading: '1. The Hidden Risk of Free Cloud Utilities',
+        body: 'Numerous document utilities route user PDFs through remote cloud servers for simple search or metadata tasks, creating compliance exposure under corporate NDAs and data-sovereignty rules.',
+      },
+      {
+        heading: '2. Android Storage Access Framework Discipline',
+        body: 'Mensch Inc designs exclusively around Android’s Storage Access Framework (SAF). Applications request read access solely to the exact document URI chosen by the user—eliminating broad storage permissions and zeroing out network telemetry.',
+      },
+      {
+        heading: '3. Auditability for Google Play Data Safety',
+        body: 'Local-first architecture simplifies compliance: when zero user document bytes leave the device, Data Safety declarations remain clear, honest, and straightforward for both users and enterprise reviewers to verify.',
+      },
+    ],
+  },
+  {
+    id: 'play-governance',
+    index: 'Brief 03',
+    category: 'Release Operations',
+    readTime: '3 min read',
+    publishedDate: 'Dec 2026',
+    title: 'Staged Google Play Console Governance: From Internal Testing to Global Production',
+    abstract:
+      'A practical breakdown of Mensch Inc’s release discipline—combining Play App Signing, verified web ownership, and staged testing cohorts prior to public rollout.',
+    sections: [
+      {
+        heading: '1. Internal Testing as an Engineering Gate',
+        body: 'Before inviting external users, signed Android App Bundles are validated on Google Play’s Internal testing track. Every build is checked for cold-start timing, scoped URI resilience, and zero unresolved Play Console policy tasks.',
+      },
+      {
+        heading: '2. Verified Web & Policy Infrastructure',
+        body: 'Modern Google Play governance requires transparent publisher identity, verified website ownership through Google Search Console, and a permanent HTTPS Privacy Policy endpoint. Mensch Inc ships these compliance foundations before public release.',
+      },
+      {
+        heading: '3. Closed Cohort Feedback & Production Graduation',
+        body: 'By progressing deliberately from Internal testing through Closed cohorts into staged Production rollouts, Mensch Inc protects user trust and keeps Android Vitals metrics clean from day one.',
+      },
+    ],
+  },
+];
+
+export const ENGAGEMENT_MODELS: EngagementModel[] = [
+  {
+    index: '01.',
+    title: 'Architecture & Technical Discovery',
+    cadence: '2 – 4 Weeks · Fixed Scope',
+    bestFor: 'Founders, CTOs, and teams validating a mobile or document software initiative.',
+    summary:
+      'A low-risk engineering blueprint phase that clarifies technical feasibility, data-privacy boundaries, performance budgets, and Google Play compliance before full build commitment.',
+    deliverables: [
+      'System architecture & offline data-flow specification',
+      'Permission minimization & security boundary matrix',
+      'Interactive UI/UX architecture blueprint & delivery schedule',
+    ],
+  },
+  {
+    index: '02.',
+    title: 'Full-Cycle Product Engineering',
+    cadence: 'Milestone-Based · End-to-End',
+    bestFor: 'Organizations shipping a flagship Android utility, document tool, or companion web platform.',
+    summary:
+      'Complete design, native implementation, QA testing across device profiles, and Google Play Console release preparation executed directly by Mensch Inc.',
+    deliverables: [
+      'Production-ready signed Android App Bundle (AAB) or web platform',
+      'Automated build pipelines & dark-mode accessibility verification',
+      'Store listing, Data Safety, and standalone Privacy Policy setup',
+    ],
+  },
+  {
+    index: '03.',
+    title: 'Dedicated Engineering Partnership',
+    cadence: 'Ongoing Retainer · Continuous Delivery',
+    bestFor: 'Product teams seeking reliable long-term Android maintenance, SDK upgrades, and feature velocity.',
+    summary:
+      'Direct collaboration with Mensch Inc for quarterly Android API migrations, performance profiling, stability hardening, and iterative roadmap releases.',
+    deliverables: [
+      'Annual Android SDK target upgrades & Play policy maintenance',
+      'Android Vitals crash/ANR profiling and memory optimization',
+      'Predictable sprint delivery with direct engineering communication',
+    ],
+  },
+  {
+    index: '04.',
+    title: 'Privacy, Security & Play Readiness Audit',
+    cadence: '1 – 2 Weeks · Focused Sprint',
+    bestFor: 'Existing Android apps preparing for Google Play review or enterprise confidentiality standards.',
+    summary:
+      'Targeted refactoring to remove bloated SDKs, migrate legacy storage calls to Scoped Storage, and align privacy disclosures with Google Play Console requirements.',
+    deliverables: [
+      'Third-party SDK & permission surface reduction report',
+      'Google Play Console Policy & Data Safety readiness audit',
+      'Verified website ownership & HTTPS privacy infrastructure setup',
     ],
   },
 ];
@@ -433,8 +730,8 @@ export const SECURITY_COMMITMENTS: SecurityCommitment[] = [
     detail: 'Mensch Inc prohibits third-party behavioral ad SDKs, silent fingerprinting, and unauthorized background telemetry.',
   },
   {
-    title: 'Scoped Android Storage',
-    detail: 'User documents are accessed strictly through explicit OS pickers with read-bounded permissions.',
+    title: 'Client IP & NDA Discipline',
+    detail: 'Custom software partnerships operate under clear intellectual property assignment, NDA protection, and clean source handoff.',
   },
   {
     title: 'Direct Developer Accountability',

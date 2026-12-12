@@ -1,15 +1,21 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import {
   CONSOLE_REGISTRY_ROWS,
+  ENGINEERING_BRIEFS,
   PORTFOLIO_PRODUCTS,
+  type EngineeringBrief,
   type PortfolioProduct,
 } from '../data/companyData';
 import { ResilientImage } from './ResilientImage';
 
 type PortfolioFilter = 'all' | 'active' | 'pipeline';
 
-export function PortfolioSection() {
+interface PortfolioSectionProps {
+  onOpenBrief: (brief: EngineeringBrief) => void;
+}
+
+export function PortfolioSection({ onOpenBrief }: PortfolioSectionProps) {
   const [filter, setFilter] = useState<PortfolioFilter>('all');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -30,12 +36,12 @@ export function PortfolioSection() {
 
   return (
     <section id="portfolio" className="py-20 sm:py-24 border-b border-white/[0.08]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Header & Interactive Filter Control */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[#EF4444] mb-3">
-              Product Portfolio & Play Console Registry
+              Product Portfolio, Case Study & Play Console Registry
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.1] mb-3">
               Applications under{' '}
@@ -43,7 +49,8 @@ export function PortfolioSection() {
             </h2>
             <p className="text-base text-white/60 leading-[1.65]">
               Our software catalog grows deliberately. Below is our active Google Play Console
-              release alongside upcoming utility concepts currently in studio architecture.
+              release with its full architectural breakdown, alongside upcoming utility concepts in
+              studio research.
             </p>
           </div>
 
@@ -141,6 +148,23 @@ export function PortfolioSection() {
                         {product.summary}
                       </p>
 
+                      {product.caseStudy && (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 mb-6 bg-[#09090D] border border-white/[0.07] rounded-md text-xs leading-relaxed">
+                          <div>
+                            <p className="font-semibold text-[#EF4444] mb-1">Challenge</p>
+                            <p className="text-white/70">{product.caseStudy.challenge}</p>
+                          </div>
+                          <div>
+                            <p className="font-semibold text-white mb-1">Architecture</p>
+                            <p className="text-white/70">{product.caseStudy.architecture}</p>
+                          </div>
+                          <div>
+                            <p className="font-semibold text-white mb-1">Verified Outcome</p>
+                            <p className="text-white/70">{product.caseStudy.outcome}</p>
+                          </div>
+                        </div>
+                      )}
+
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-white/80 mb-6">
                         {product.details.map((point) => (
                           <li key={point} className="flex items-start gap-2.5">
@@ -198,7 +222,7 @@ export function PortfolioSection() {
         </div>
 
         {/* Verified Google Play Console Corporate Registry */}
-        <div className="bg-[#0F0F13] border border-white/[0.08] rounded-lg overflow-hidden surface-specular">
+        <div className="mb-16 bg-[#0F0F13] border border-white/[0.08] rounded-lg overflow-hidden surface-specular">
           <div className="px-6 sm:px-8 py-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-lg font-bold text-white">
@@ -260,6 +284,56 @@ export function PortfolioSection() {
                 </div>
               )
             )}
+          </div>
+        </div>
+
+        {/* Principal Engineering Technical Briefs */}
+        <div className="pt-14 border-t border-white/[0.08]">
+          <div className="max-w-2xl mb-10">
+            <p className="text-sm font-semibold text-[#EF4444] mb-2">
+              Engineering Journal & Architectural Notes
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Deep-dive technical briefs from{' '}
+              <span className="text-[#EF4444]">Mensch Inc engineering.</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {ENGINEERING_BRIEFS.map((brief) => (
+              <button
+                key={brief.id}
+                type="button"
+                onClick={() => onOpenBrief(brief)}
+                className="text-left bg-[#0F0F13] border border-white/[0.08] hover:border-[#991B1B] rounded-lg p-6 transition-colors duration-200 flex flex-col justify-between group cursor-pointer"
+              >
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-mono text-white/45 mb-3">
+                    <span className="text-[#EF4444] font-semibold">{brief.index}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{brief.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{brief.readTime}</span>
+                  </div>
+
+                  <h4 className="font-display text-lg font-bold text-white group-hover:text-[#EF4444] transition-colors leading-snug mb-3">
+                    {brief.title}
+                  </h4>
+
+                  <p className="text-sm text-white/60 leading-[1.65] mb-6">
+                    {brief.abstract}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-[#EF4444]">
+                  <span>Read Technical Brief</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </div>

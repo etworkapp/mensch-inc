@@ -7,11 +7,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: '#about', label: 'About' },
   { href: '#philosophy', label: 'Philosophy' },
-  { href: '#divisions', label: 'Divisions' },
+  { href: '#stack', label: 'Stack' },
   { href: '#portfolio', label: 'Portfolio' },
-  { href: '#governance', label: 'Process' },
+  { href: '#engagement', label: 'Engagement' },
+  { href: '#governance', label: 'Trust' },
 ];
 
 export function Navbar({ onContactClick }: NavbarProps) {
@@ -30,7 +30,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#070709]/85 backdrop-blur-xl border-b border-white/[0.08]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text wordmark */}
         <a
           href="#about"

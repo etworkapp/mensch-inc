@@ -8,7 +8,7 @@ interface FooterProps {
 export function Footer({ onOpenLegal, onOpenCommandPalette }: FooterProps) {
   return (
     <footer className="border-t border-white/[0.08] bg-[#050507] py-12">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/[0.08]">
           <div>
             <a
@@ -32,20 +32,23 @@ export function Footer({ onOpenLegal, onOpenCommandPalette }: FooterProps) {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/60"
           >
-            <a href="#about" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
-              About
-            </a>
             <a href="#philosophy" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               Philosophy
             </a>
             <a href="#divisions" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               Divisions
             </a>
+            <a href="#stack" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
+              Stack
+            </a>
             <a href="#portfolio" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               Portfolio
             </a>
+            <a href="#engagement" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
+              Engagement
+            </a>
             <a href="#governance" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
-              Process
+              Trust
             </a>
             <a href="#contact" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               Contact
