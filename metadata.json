@@ -1,0 +1,6 @@
+{
+  "name": "One Document — Mensch Inc",
+  "description": "Official product and developer portal for One Document (com.pdfanalyzer.pdf_viewer_analyzer), a fast, local-first Android PDF viewer and document analyzer by Mensch Inc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
