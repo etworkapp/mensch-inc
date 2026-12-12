@@ -836,3 +836,193 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
     ],
   },
 };
+
+export interface PreviewSampleDocument {
+  id: string;
+  fileName: string;
+  fileSize: string;
+  pdfVersion: string;
+  pageCount: number;
+  wordCount: number;
+  readTime: string;
+  author: string;
+  encrypted: string;
+  outline: { section: string; page: number }[];
+  excerpts: {
+    page: number;
+    heading: string;
+    text: string;
+  }[];
+}
+
+export const PREVIEW_SAMPLE_DOCUMENTS: PreviewSampleDocument[] = [
+  {
+    id: 'msa-contract',
+    fileName: 'Enterprise_MSA_2026.pdf',
+    fileSize: '428 KB',
+    pdfVersion: 'PDF 1.7',
+    pageCount: 18,
+    wordCount: 4820,
+    readTime: '19 min',
+    author: 'Legal Operations',
+    encrypted: 'None (Local Read-Only)',
+    outline: [
+      { section: '1. Scope of Engineering Services', page: 1 },
+      { section: '2. Confidentiality & Local Data Handling', page: 4 },
+      { section: '3. Intellectual Property Ownership', page: 9 },
+      { section: '4. Delivery Milestones & Acceptance', page: 14 },
+    ],
+    excerpts: [
+      {
+        page: 1,
+        heading: 'Section 1.2 — Deliverable Architecture',
+        text: 'All mobile software artifacts delivered under this Master Services Agreement shall execute core document inspection locally on target Android devices without transmitting confidential payloads to third-party cloud relays.',
+      },
+      {
+        page: 4,
+        heading: 'Section 2.4 — Zero-Telemetry Mandate',
+        text: 'No behavioral advertising SDKs, external tracking pixels, or silent background file indexing utilities may be bundled inside production or internal testing builds distributed under Client trademarks.',
+      },
+      {
+        page: 9,
+        heading: 'Section 3.1 — Clean Source Custody',
+        text: 'Upon milestone verification and final settlement, full repository custody, build scripts, and cryptographic signing handoff instructions transfer cleanly to Client engineering leadership.',
+      },
+    ],
+  },
+  {
+    id: 'android-spec',
+    fileName: 'Android15_Tile_Engine_Spec.pdf',
+    fileSize: '1.14 MB',
+    pdfVersion: 'PDF 2.0',
+    pageCount: 34,
+    wordCount: 7340,
+    readTime: '29 min',
+    author: 'Mensch Inc Systems',
+    encrypted: 'None (Verified Checksum)',
+    outline: [
+      { section: '1. Cold-Start Budget (< 600 ms)', page: 1 },
+      { section: '2. Bounded LRU Tile Memory Cap', page: 8 },
+      { section: '3. Storage Access Framework URIs', page: 19 },
+      { section: '4. Android Vitals & ANR Guards', page: 28 },
+    ],
+    excerpts: [
+      {
+        page: 1,
+        heading: '1.1 — Deterministic Launch Path',
+        text: 'Startup initialization defers non-essential reflection and heavy index scans off the main UI thread so the first PDF viewport renders within 600 milliseconds on mid-tier Android hardware.',
+      },
+      {
+        page: 8,
+        heading: '2.3 — Viewport-First Rasterization',
+        text: 'High-zoom vector schematics are sliced into bounded tiles managed by a fixed-cap LRU cache. Off-screen tiles are recycled immediately during fling gestures to eliminate OutOfMemoryError crashes.',
+      },
+      {
+        page: 19,
+        heading: '3.2 — Scoped URI Access',
+        text: 'Every user file is opened strictly through Android system document pickers using temporary read grants, removing the need for broad external storage permissions.',
+      },
+    ],
+  },
+  {
+    id: 'audit-dossier',
+    fileName: 'Play_Data_Safety_Audit_2026.pdf',
+    fileSize: '312 KB',
+    pdfVersion: 'PDF 1.6',
+    pageCount: 12,
+    wordCount: 2910,
+    readTime: '12 min',
+    author: 'Release Governance',
+    encrypted: 'None (Local Read-Only)',
+    outline: [
+      { section: '1. Publisher & Package Registry', page: 1 },
+      { section: '2. Permission Surface Inventory', page: 3 },
+      { section: '3. Network Payload Audit (0 KB)', page: 7 },
+      { section: '4. Staged Rollout Checklist', page: 10 },
+    ],
+    excerpts: [
+      {
+        page: 1,
+        heading: '1.1 — Verified Publisher Identity',
+        text: 'Package com.pdfanalyzer.pdf_viewer_analyzer is signed through Google Play App Signing and deployed to Internal testing on 11 Dec 2026 with zero pending Play Console policy tasks.',
+      },
+      {
+        page: 7,
+        heading: '3.1 — Zero External Document Egress',
+        text: 'Packet inspection across offline and connected test runs confirms 0 KB of user document data leaves the handset during viewing, keyword search, or structural outline generation.',
+      },
+      {
+        page: 10,
+        heading: '4.2 — Graduation Gate',
+        text: 'Promotion from Internal testing to Closed cohorts requires clean Pre-Launch Report results, verified HTTPS privacy disclosures, and crash-free stability across API levels 26 through 35.',
+      },
+    ],
+  },
+];
+
+export interface ChangelogEntry {
+  date: string;
+  phase: 'Shipped' | 'Verified' | 'Planned';
+  title: string;
+  detail: string;
+  scope: string;
+}
+
+export const ENGINEERING_CHANGELOG: ChangelogEntry[] = [
+  {
+    date: '11 Dec 2026',
+    phase: 'Shipped',
+    title: 'One Document deployed to Google Play Internal Testing',
+    detail:
+      'Signed Android App Bundle (com.pdfanalyzer.pdf_viewer_analyzer) live on Internal testing with 4 verified device first opens and 0 policy tasks.',
+    scope: 'Android Product',
+  },
+  {
+    date: '12 Dec 2026',
+    phase: 'Verified',
+    title: 'Google Search Console ownership & HTTPS Privacy Policy verified',
+    detail:
+      'Official Mensch Inc company profile verified for Google Play Console compliance with a dedicated standalone privacy policy endpoint and structured SEO metadata.',
+    scope: 'Compliance & Web',
+  },
+  {
+    date: 'Q1 2027',
+    phase: 'Planned',
+    title: 'Closed Testing Cohort & Android Vitals pre-production profiling',
+    detail:
+      'Expanding One Document tester cohorts across diverse Android OEMs to benchmark cold-start latency, large-file memory stability, and dark-mode ergonomics.',
+    scope: 'Release Operations',
+  },
+  {
+    date: 'Q2 2027',
+    phase: 'Planned',
+    title: 'One Document Production rollout & Mensch Ledger Notes alpha',
+    detail:
+      'Staged Google Play Production launch for One Document alongside initial architecture builds for Mensch Ledger Notes, our offline Markdown utility.',
+    scope: 'Studio Roadmap',
+  },
+];
+
+export const STUDIO_MANIFESTO = {
+  eyebrow: 'Studio Note & Engineering Culture',
+  headline: 'Built for people who expect software to be fast, quiet, and respectful.',
+  paragraphs: [
+    'Too many everyday mobile tools trade user privacy and device speed for ad networks, mandatory sign-ins, and sluggish web wrappers. Mensch Inc was founded in 2026 on the opposite premise: independent engineering studios can deliver the same architectural discipline found in top enterprise software—without bloat or surveillance.',
+    'Every build we ship—starting with One Document on Google Play—follows three non-negotiable standards: execute core work locally on the user’s hardware, keep interfaces calm and legible in high-contrast dark surfaces, and publish with transparent, auditable release governance.',
+  ],
+  commitments: [
+    {
+      label: 'Direct Engineering Access',
+      value: 'Work directly with the builders—no account-manager layers or outsourced handoffs.',
+    },
+    {
+      label: 'Open Testing & Partnerships',
+      value: 'We welcome early Android testers, enterprise pilot partners, and technical collaborations.',
+    },
+    {
+      label: 'Long-Term Stewardship',
+      value: 'Focused catalog maintained across annual Android SDK upgrades rather than disposable apps.',
+    },
+  ],
+} as const;
+

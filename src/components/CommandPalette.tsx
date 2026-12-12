@@ -15,6 +15,8 @@ interface CommandPaletteProps {
   onClose: () => void;
   onNavigate: (sectionId: string) => void;
   onOpenLegal: (doc: LegalDocKey) => void;
+  onOpenCookies: () => void;
+  onDownloadProfile: () => void;
 }
 
 interface CommandItem {
@@ -32,6 +34,8 @@ export function CommandPalette({
   onClose,
   onNavigate,
   onOpenLegal,
+  onOpenCookies,
+  onDownloadProfile,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
@@ -124,13 +128,25 @@ export function CommandPalette({
       {
         id: 'nav-portfolio',
         group: 'Navigation',
-        label: 'Product Portfolio, Case Studies & Engineering Briefs',
+        label: 'Portfolio, Interactive Sandbox & Engineering Briefs',
         hint: '#portfolio',
-        keywords: 'one document pdf analyzer play console apps briefs journal',
+        keywords: 'one document pdf analyzer sandbox preview play console apps briefs journal',
         icon: 'nav',
         action: () => {
           onClose();
           onNavigate('portfolio');
+        },
+      },
+      {
+        id: 'nav-roadmap',
+        group: 'Navigation',
+        label: 'Studio Manifesto, Changelog & 2027 Roadmap',
+        hint: '#roadmap',
+        keywords: 'founder manifesto culture changelog timeline 2027 roadmap',
+        icon: 'nav',
+        action: () => {
+          onClose();
+          onNavigate('roadmap');
         },
       },
       {
@@ -162,11 +178,23 @@ export function CommandPalette({
         group: 'Navigation',
         label: 'Contact Desk & Direct Inquiry Form',
         hint: '#contact',
-        keywords: 'email message contact support partnership',
+        keywords: 'email message contact support partnership call',
         icon: 'nav',
         action: () => {
           onClose();
           onNavigate('contact');
+        },
+      },
+      {
+        id: 'act-download-pdf',
+        group: 'Quick Actions',
+        label: 'Download Company Profile (Print PDF)',
+        hint: '1-page executive deck',
+        keywords: 'download pdf brochure profile print deck',
+        icon: 'doc',
+        action: () => {
+          onClose();
+          setTimeout(() => onDownloadProfile(), 120);
         },
       },
       {
@@ -198,6 +226,18 @@ export function CommandPalette({
         action: () => {
           onClose();
           window.location.href = `mailto:${COMPANY_IDENTITY.contactEmail}`;
+        },
+      },
+      {
+        id: 'doc-cookies',
+        group: 'Governance',
+        label: 'Manage Cookie & Privacy Preferences',
+        hint: '0 Trackers · Essential Only',
+        keywords: 'cookies trackers privacy preferences consent',
+        icon: 'doc',
+        action: () => {
+          onClose();
+          onOpenCookies();
         },
       },
       {
@@ -237,7 +277,7 @@ export function CommandPalette({
         },
       },
     ],
-    [onClose, onNavigate, onOpenLegal]
+    [onClose, onNavigate, onOpenLegal, onOpenCookies, onDownloadProfile]
   );
 
   const filtered = useMemo(() => {

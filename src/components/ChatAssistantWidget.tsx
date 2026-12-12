@@ -14,36 +14,71 @@ interface ChatMessage {
   sender: 'assistant' | 'user';
   text: string;
   actionLabel?: string;
-  actionType?: 'switch-direct' | 'scroll-portfolio' | 'scroll-engagement';
+  actionType?:
+    | 'switch-direct'
+    | 'scroll-portfolio'
+    | 'scroll-engagement'
+    | 'scroll-roadmap'
+    | 'download-pdf'
+    | 'book-call';
 }
 
 interface ChatAssistantWidgetProps {
   onNavigate: (sectionId: string) => void;
+  onDownloadProfile: () => void;
+  onRequestCall: () => void;
 }
 
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'welcome',
     sender: 'assistant',
-    text: 'Welcome to Mensch Inc. Ask about our Android engineering services, One Document app, engagement models, or switch to Direct Message to email our team immediately.',
+    text: 'Welcome to Mensch Inc. Ask about our Android engineering services, One Document sandbox, 2027 roadmap, or switch to Direct Message to email our team immediately.',
   },
 ];
 
 const QUICK_PROMPTS = [
   'What does Mensch Inc build?',
   'One Document testing access',
-  'Engagement & timelines',
-  'Privacy & security',
+  '2027 Roadmap & PDF Profile',
+  'Request a 20-min call',
 ];
 
 function generateAssistantReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> {
   const q = rawInput.toLowerCase();
 
   if (
+    q.includes('call') ||
+    q.includes('meeting') ||
+    q.includes('schedule') ||
+    q.includes('book')
+  ) {
+    return {
+      text: 'You can schedule a 20-minute technical discovery call directly with Mensch Inc engineering. Click below to prefill a call request with your preferred time slot.',
+      actionLabel: 'Request 20-Min Call',
+      actionType: 'book-call',
+    };
+  }
+
+  if (
+    q.includes('roadmap') ||
+    q.includes('changelog') ||
+    q.includes('2027') ||
+    q.includes('brochure') ||
+    q.includes('profile') ||
+    q.includes('download')
+  ) {
+    return {
+      text: 'One Document is live on Google Play Internal testing (11 Dec 2026), with Q1 2027 Closed testing and Q2 2027 Production rollout planned. You can also export our 1-page Company Profile PDF right now.',
+      actionLabel: 'Download Company Profile (PDF)',
+      actionType: 'download-pdf',
+    };
+  }
+
+  if (
     q.includes('email') ||
     q.includes('contact') ||
     q.includes('talk') ||
-    q.includes('call') ||
     q.includes('reach') ||
     q.includes('sampark') ||
     q.includes('message')
@@ -63,9 +98,9 @@ function generateAssistantReply(rawInput: string): Omit<ChatMessage, 'id' | 'sen
     q.includes('play')
   ) {
     return {
-      text: 'One Document (com.pdfanalyzer.pdf_viewer_analyzer) is our native, local-first Android PDF viewer and document analyzer currently on the Google Play Internal testing track (updated 11 Dec 2026). Send us your Google Play email via Direct Message to request testing access.',
-      actionLabel: 'Request Testing Access',
-      actionType: 'switch-direct',
+      text: 'One Document (com.pdfanalyzer.pdf_viewer_analyzer) is our native, local-first Android PDF viewer and document analyzer currently on the Google Play Internal testing track (updated 11 Dec 2026). Try our interactive sandbox or send your Google Play email to join testing.',
+      actionLabel: 'Try Interactive Sandbox',
+      actionType: 'scroll-portfolio',
     };
   }
 
@@ -92,10 +127,11 @@ function generateAssistantReply(rawInput: string): Omit<ChatMessage, 'id' | 'sen
     q.includes('safe') ||
     q.includes('data') ||
     q.includes('offline') ||
-    q.includes('nda')
+    q.includes('nda') ||
+    q.includes('cookie')
   ) {
     return {
-      text: 'Mensch Inc builds local-first software: zero silent document uploads, zero third-party ad SDKs, Android Storage Access Framework scoping, and full client IP/NDA protection on custom engagements.',
+      text: 'Mensch Inc operates with 0 third-party trackers, zero silent document uploads, zero ad SDKs, Android Storage Access Framework scoping, and full client IP/NDA protection on custom engagements.',
       actionLabel: 'Send Security Inquiry',
       actionType: 'switch-direct',
     };
@@ -125,7 +161,11 @@ function generateAssistantReply(rawInput: string): Omit<ChatMessage, 'id' | 'sen
   };
 }
 
-export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
+export function ChatAssistantWidget({
+  onNavigate,
+  onDownloadProfile,
+  onRequestCall,
+}: ChatAssistantWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'assistant' | 'direct'>('assistant');
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
@@ -194,6 +234,15 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
     } else if (actionType === 'scroll-engagement') {
       setIsOpen(false);
       onNavigate('engagement');
+    } else if (actionType === 'scroll-roadmap') {
+      setIsOpen(false);
+      onNavigate('roadmap');
+    } else if (actionType === 'download-pdf') {
+      setIsOpen(false);
+      setTimeout(() => onDownloadProfile(), 120);
+    } else if (actionType === 'book-call') {
+      setIsOpen(false);
+      onRequestCall();
     }
   };
 
@@ -205,6 +254,16 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
     } catch {
       setCopiedEmail(false);
     }
+  };
+
+  const buildDirectMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `[Mensch Inc Instant Desk] Message from ${name.trim() || 'Website Visitor'}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${directMessage.trim()}`
+    );
+    return `mailto:${COMPANY_IDENTITY.contactEmail}?subject=${subject}&body=${body}`;
   };
 
   const handleDirectSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -228,7 +287,7 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
     setSending(true);
     try {
       const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(COMPANY_IDENTITY.contactEmail)}`,
+        `https://formsubmit.co/ajax/${COMPANY_IDENTITY.contactEmail}`,
         {
           method: 'POST',
           headers: {
@@ -242,6 +301,7 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
             message: directMessage.trim(),
             _subject: `[Mensch Inc Instant Desk] Message from ${name.trim()}`,
             _replyto: email.trim(),
+            _url: 'https://etworkapp.github.io/mensch-inc/',
             _template: 'table',
             _captcha: 'false',
             _honey: '',
@@ -250,11 +310,23 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
       );
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === 'false')) {
-        setDirectError(
-          data?.message ||
-            'Could not send right now. Please click Email Us below to send directly.'
-        );
+      const isSuccess =
+        response.ok &&
+        data &&
+        (data.success === 'true' || data.success === true);
+
+      if (!isSuccess) {
+        const rawMsg = typeof data?.message === 'string' ? data.message : '';
+        if (rawMsg.toLowerCase().includes('activation')) {
+          setDirectError(
+            `One-time FormSubmit activation required: open ${COMPANY_IDENTITY.contactEmail} (check Spam too) and click "Activate Form", then retry—or send via your Email App below.`
+          );
+        } else {
+          setDirectError(
+            rawMsg ||
+              'Could not send automatically right now. Please use the Email App button below.'
+          );
+        }
         return;
       }
 
@@ -263,7 +335,7 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
       setEmail('');
       setDirectMessage('');
     } catch {
-      setDirectError('Network error. Please use the direct email link below.');
+      setDirectError('Network error. Please send using the Email App button below.');
     } finally {
       setSending(false);
     }
@@ -485,9 +557,19 @@ export function ChatAssistantWidget({ onNavigate }: ChatAssistantWidgetProps) {
                   />
 
                   {directError && (
-                    <p role="alert" className="text-[11px] text-[#F87171]">
-                      Error: {directError}
-                    </p>
+                    <div
+                      role="alert"
+                      className="p-2.5 bg-[#170E10] border border-[#7F1D1D] rounded-md text-[11px] text-[#FCA5A5] space-y-1.5"
+                    >
+                      <p>{directError}</p>
+                      <a
+                        href={buildDirectMailtoHref()}
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#EF4444] hover:text-white underline"
+                      >
+                        <Mail className="w-3 h-3" aria-hidden="true" />
+                        Send via Email App instead
+                      </a>
+                    </div>
                   )}
 
                   <button

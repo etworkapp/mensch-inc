@@ -9,6 +9,7 @@ import type { PrefilledScope } from './EngagementSection';
 
 interface ContactSectionProps {
   onOpenLegal: (doc: LegalDocKey) => void;
+  onOpenCookies: () => void;
   prefilledScope?: PrefilledScope | null;
 }
 
@@ -43,6 +44,7 @@ const INQUIRY_TYPES = [
 
 export function ContactSection({
   onOpenLegal,
+  onOpenCookies,
   prefilledScope,
 }: ContactSectionProps) {
   const [form, setForm] = useState<InquiryFormState>(INITIAL_FORM);
@@ -93,7 +95,7 @@ export function ContactSection({
 
     try {
       const response = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(COMPANY_IDENTITY.contactEmail)}`,
+        `https://formsubmit.co/ajax/${COMPANY_IDENTITY.contactEmail}`,
         {
           method: 'POST',
           headers: {
@@ -108,6 +110,7 @@ export function ContactSection({
             message: form.message.trim(),
             _subject: `[Mensch Inc] ${form.inquiryType} — ${form.fullName.trim()}`,
             _replyto: form.email.trim(),
+            _url: 'https://etworkapp.github.io/mensch-inc/',
             _template: 'table',
             _captcha: 'false',
             _honey: '',
@@ -116,10 +119,17 @@ export function ContactSection({
       );
 
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === 'false')) {
-        const reason =
-          data?.message ||
-          'Direct email dispatch could not complete right now. Please try again or use the Email Us button above.';
+      const isSuccess =
+        response.ok &&
+        data &&
+        (data.success === 'true' || data.success === true);
+
+      if (!isSuccess) {
+        const rawMsg = typeof data?.message === 'string' ? data.message : '';
+        const reason = rawMsg.toLowerCase().includes('activation')
+          ? `One-time FormSubmit activation required: open ${COMPANY_IDENTITY.contactEmail} (check Spam too) and click "Activate Form", then retry—or use the Email App link below.`
+          : rawMsg ||
+            'Direct email dispatch could not complete right now. Please try again or use the Email App link below.';
         setSubmitError(reason);
         return;
       }
@@ -127,7 +137,7 @@ export function ContactSection({
       setSubmitted({ ...form });
     } catch {
       setSubmitError(
-        'Network error while delivering your message. Please check your connection or use the Email Us button above.'
+        'Network error while delivering your message. Please check your connection or use the Email App link below.'
       );
     } finally {
       setIsSubmitting(false);
@@ -521,6 +531,13 @@ export function ContactSection({
                   className="px-3.5 py-2 text-xs font-semibold text-[#D4D4D8] hover:text-[#EF4444] bg-[#18181D] border border-[#2B2B33] hover:border-[#7F1D1D] rounded-md transition-colors whitespace-nowrap cursor-pointer"
                 >
                   Terms of Service
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenCookies}
+                  className="px-3.5 py-2 text-xs font-semibold text-[#D4D4D8] hover:text-[#EF4444] bg-[#18181D] border border-[#2B2B33] hover:border-[#7F1D1D] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Cookie Preferences (0 Trackers)
                 </button>
               </div>
             </div>

@@ -3,9 +3,16 @@ import { COMPANY_IDENTITY, type LegalDocKey } from '../data/companyData';
 interface FooterProps {
   onOpenLegal: (doc: LegalDocKey) => void;
   onOpenCommandPalette: () => void;
+  onOpenCookies: () => void;
+  onDownloadProfile: () => void;
 }
 
-export function Footer({ onOpenLegal, onOpenCommandPalette }: FooterProps) {
+export function Footer({
+  onOpenLegal,
+  onOpenCommandPalette,
+  onOpenCookies,
+  onDownloadProfile,
+}: FooterProps) {
   return (
     <footer className="border-t border-white/[0.08] bg-[#050507] py-12">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -44,6 +51,9 @@ export function Footer({ onOpenLegal, onOpenCommandPalette }: FooterProps) {
             <a href="#portfolio" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               Portfolio
             </a>
+            <a href="#roadmap" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
+              Roadmap
+            </a>
             <a href="#engagement" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               Engagement
             </a>
@@ -62,6 +72,20 @@ export function Footer({ onOpenLegal, onOpenCommandPalette }: FooterProps) {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={onDownloadProfile}
+              className="hover:text-[#EF4444] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Company Profile (PDF)
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCookies}
+              className="hover:text-[#EF4444] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Manage Cookies (0 Trackers)
+            </button>
             <button
               type="button"
               onClick={onOpenCommandPalette}

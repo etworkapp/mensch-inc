@@ -8,6 +8,7 @@ import {
   type PortfolioProduct,
 } from '../data/companyData';
 import { ResilientImage } from './ResilientImage';
+import { InteractiveProductPreview } from './InteractiveProductPreview';
 
 type PortfolioFilter = 'all' | 'active' | 'pipeline';
 
@@ -220,6 +221,9 @@ export function PortfolioSection({ onOpenBrief }: PortfolioSectionProps) {
             );
           })}
         </div>
+
+        {/* Interactive Local-First One Document Sandbox */}
+        <InteractiveProductPreview />
 
         {/* Verified Google Play Console Corporate Registry */}
         <div className="mb-16 bg-[#0F0F13] border border-white/[0.08] rounded-lg overflow-hidden surface-specular">

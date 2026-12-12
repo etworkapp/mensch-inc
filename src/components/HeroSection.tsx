@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowDownRight, Command } from 'lucide-react';
+import { ArrowRight, ArrowDownRight, Command, FileDown } from 'lucide-react';
 import {
   COMPANY_IDENTITY,
   HERO_COMPANY_STRIP,
@@ -11,12 +11,14 @@ interface HeroSectionProps {
   onExplorePortfolio: () => void;
   onContactStudio: () => void;
   onOpenCommandPalette: () => void;
+  onDownloadProfile: () => void;
 }
 
 export function HeroSection({
   onExplorePortfolio,
   onContactStudio,
   onOpenCommandPalette,
+  onDownloadProfile,
 }: HeroSectionProps) {
   return (
     <section
@@ -65,7 +67,7 @@ export function HeroSection({
                 privacy-preserving tools engineered for speed, clarity, and complete user ownership.
               </p>
 
-              {/* Verified Publisher & Official Contact Line + Quick Command Shortcut */}
+              {/* Verified Publisher & Official Contact Line + Quick Actions */}
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-white/55 pb-7 mb-7 border-b border-white/[0.08]">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                   <span className="text-[#EF4444]">Official Desk</span>
@@ -78,14 +80,25 @@ export function HeroSection({
                   </a>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={onOpenCommandPalette}
-                  className="inline-flex items-center gap-1.5 text-white/55 hover:text-[#EF4444] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Command className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Quick Jump (⌘K)</span>
-                </button>
+                <div className="flex items-center gap-4 shrink-0">
+                  <button
+                    type="button"
+                    onClick={onDownloadProfile}
+                    className="inline-flex items-center gap-1.5 text-white/55 hover:text-[#EF4444] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Profile PDF</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onOpenCommandPalette}
+                    className="inline-flex items-center gap-1.5 text-white/55 hover:text-[#EF4444] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Command className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Quick Jump (⌘K)</span>
+                  </button>
+                </div>
               </div>
             </div>
 
