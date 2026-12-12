@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
@@ -15,6 +16,12 @@ const NAV_LINKS = [
 
 export function Navbar({ onContactClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 34,
+    restDelta: 0.001,
+  });
 
   const handleMobileAction = () => {
     setMobileOpen(false);
@@ -22,7 +29,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-b border-[#222227]">
+    <header className="sticky top-0 z-40 bg-[#070709]/85 backdrop-blur-xl border-b border-white/[0.08]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text wordmark */}
         <a
@@ -41,7 +48,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className="py-1 text-[#D4D4D8] hover:text-[#EF4444] border-b border-transparent hover:border-[#EF4444] transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="py-1 text-white/75 hover:text-[#EF4444] border-b border-transparent hover:border-[#EF4444] transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               {item.label}
             </a>
@@ -70,9 +77,16 @@ export function Navbar({ onContactClick }: NavbarProps) {
         </div>
       </div>
 
+      {/* Compositor-only Crimson Reading Progress Hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="h-[2px] w-full bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#EF4444] origin-left"
+      />
+
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#0E0E11] border-t border-[#222227] px-5 py-4">
+        <div className="md:hidden bg-[#0B0B0E]/98 border-t border-white/[0.08] px-5 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a
@@ -84,7 +98,7 @@ export function Navbar({ onContactClick }: NavbarProps) {
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 mt-2 border-t border-[#222227]">
+            <div className="pt-3 mt-2 border-t border-white/[0.08]">
               <button
                 type="button"
                 onClick={handleMobileAction}

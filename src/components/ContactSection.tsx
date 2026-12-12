@@ -43,6 +43,8 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   const [form, setForm] = useState<InquiryFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [submitted, setSubmitted] = useState<InquiryFormState | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -61,20 +63,65 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
     return next;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
+
     setErrors({});
-    setSubmitted({ ...form });
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(COMPANY_IDENTITY.contactEmail)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.fullName.trim(),
+            email: form.email.trim(),
+            organization: form.organization.trim() || 'Not specified',
+            category: form.inquiryType,
+            message: form.message.trim(),
+            _subject: `[Mensch Inc] ${form.inquiryType} — ${form.fullName.trim()}`,
+            _replyto: form.email.trim(),
+            _template: 'table',
+            _captcha: 'false',
+            _honey: '',
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === 'false')) {
+        const reason =
+          data?.message ||
+          'Direct email dispatch could not complete right now. Please try again or use the Email Us button above.';
+        setSubmitError(reason);
+        return;
+      }
+
+      setSubmitted({ ...form });
+    } catch {
+      setSubmitError(
+        'Network error while delivering your message. Please check your connection or use the Email Us button above.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setForm(INITIAL_FORM);
     setErrors({});
+    setSubmitError(null);
     setSubmitted(null);
   };
 
@@ -164,34 +211,34 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
                 <div className="space-y-6">
                   <div>
                     <p className="text-xs font-mono font-semibold text-[#EF4444] mb-2">
-                      Inquiry Prepared
+                      Message Sent
                     </p>
                     <h3 className="font-display text-2xl font-bold text-[#F4F4F5] mb-2">
                       Thank you, {submitted.fullName}.
                     </h3>
                     <p className="text-sm text-[#B4B4BC] leading-relaxed">
-                      Your message regarding{' '}
+                      Your inquiry regarding{' '}
                       <span className="text-[#EF4444] font-medium">{submitted.inquiryType}</span>{' '}
-                      is logged for Mensch Inc. You can also send this formatted message straight
-                      through your email app to{' '}
+                      has been emailed directly to{' '}
                       <span className="font-mono text-xs text-[#F4F4F5] break-all">
                         {COMPANY_IDENTITY.contactEmail}
                       </span>
-                      .
+                      . Mensch Inc will reply to{' '}
+                      <span className="text-[#F4F4F5] font-medium">{submitted.email}</span>.
                     </p>
                   </div>
 
                   <div className="py-4 border-y border-[#1F1F26] space-y-2.5 text-sm">
                     <div className="flex justify-between gap-4">
-                      <span className="text-[#8F8F99]">Entity Reference</span>
-                      <span className="font-mono text-[#F4F4F5]">
-                        {COMPANY_IDENTITY.name}
+                      <span className="text-[#8F8F99]">Delivered To</span>
+                      <span className="font-mono text-xs text-[#EF4444] break-all text-right">
+                        {COMPANY_IDENTITY.contactEmail}
                       </span>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <span className="text-[#8F8F99]">Official Desk</span>
-                      <span className="font-mono text-xs text-[#EF4444] break-all text-right">
-                        {COMPANY_IDENTITY.contactEmail}
+                      <span className="text-[#8F8F99]">Reply-To</span>
+                      <span className="font-mono text-xs text-[#F4F4F5] break-all text-right">
+                        {submitted.email}
                       </span>
                     </div>
                     {submitted.organization.trim() && (
@@ -205,21 +252,21 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={buildMailtoHref(submitted)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors whitespace-nowrap"
-                    >
-                      <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                      Send via Email App
-                    </a>
-
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-4 py-2.5 text-xs font-semibold text-[#D4D4D8] hover:text-[#EF4444] border border-[#2C2C34] hover:border-[#7F1D1D] rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-4 py-2.5 text-xs font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      New Inquiry
+                      Send Another Message
                     </button>
+
+                    <a
+                      href={buildMailtoHref(submitted)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#D4D4D8] hover:text-[#EF4444] border border-[#2C2C34] hover:border-[#7F1D1D] rounded-md transition-colors whitespace-nowrap"
+                    >
+                      <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                      Open Copy in Email App
+                    </a>
                   </div>
                 </div>
               ) : (
@@ -346,11 +393,28 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
                     )}
                   </div>
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="p-3.5 bg-[#170E10] border border-[#7F1D1D] rounded-md text-xs text-[#FCA5A5] space-y-2"
+                    >
+                      <p>Delivery Error: {submitError}</p>
+                      <a
+                        href={buildMailtoHref(form)}
+                        className="inline-flex items-center gap-1.5 text-[#EF4444] hover:text-white font-semibold underline"
+                      >
+                        <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                        Send via your Email App instead
+                      </a>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] disabled:opacity-60 disabled:cursor-not-allowed rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer"
                   >
-                    Send Message to Mensch Inc
+                    {isSubmitting ? 'Sending Message...' : 'Send Message to Mensch Inc'}
                   </button>
                 </form>
               )}

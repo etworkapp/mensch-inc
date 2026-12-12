@@ -8,10 +8,15 @@
 
 @layer base {
   html {
-    background-color: #09090b;
+    background-color: #070709;
     color: #f4f4f5;
     font-family: var(--font-sans);
     color-scheme: dark;
+  }
+
+  body {
+    background-color: #070709;
+    overflow-x: hidden;
   }
 
   h1,
@@ -26,6 +31,31 @@
     outline: 2px solid #ef4444;
     outline-offset: 2px;
   }
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.surface-specular {
+  position: relative;
+}
+
+.surface-specular::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(239, 68, 68, 0.42) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

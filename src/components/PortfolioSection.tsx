@@ -29,7 +29,7 @@ export function PortfolioSection() {
   };
 
   return (
-    <section id="portfolio" className="py-20 sm:py-24 border-b border-[#1E1E24]">
+    <section id="portfolio" className="py-20 sm:py-24 border-b border-white/[0.08]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         {/* Header & Interactive Filter Control */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
@@ -37,11 +37,11 @@ export function PortfolioSection() {
             <p className="text-sm font-semibold text-[#EF4444] mb-3">
               Product Portfolio & Play Console Registry
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F4F5] leading-[1.12] mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.1] mb-3">
               Applications under{' '}
               <span className="text-[#EF4444]">Mensch Inc stewardship.</span>
             </h2>
-            <p className="text-base text-[#A1A1AA] leading-[1.65]">
+            <p className="text-base text-white/60 leading-[1.65]">
               Our software catalog grows deliberately. Below is our active Google Play Console
               release alongside upcoming utility concepts currently in studio architecture.
             </p>
@@ -50,7 +50,7 @@ export function PortfolioSection() {
           <div
             role="tablist"
             aria-label="Filter company products"
-            className="inline-flex items-center gap-1 p-1 bg-[#111114] border border-[#24242A] rounded-md self-start lg:self-auto shrink-0"
+            className="inline-flex items-center gap-1 p-1 bg-[#0F0F13] border border-white/10 rounded-md self-start lg:self-auto shrink-0"
           >
             {(
               [
@@ -68,7 +68,7 @@ export function PortfolioSection() {
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === tab.id
                     ? 'bg-[#DC2626] text-white'
-                    : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+                    : 'text-white/60 hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -84,10 +84,10 @@ export function PortfolioSection() {
             return (
               <article
                 key={product.id}
-                className={`bg-[#111114] border rounded-lg overflow-hidden transition-colors duration-200 ${
+                className={`bg-[#0F0F13] border rounded-lg overflow-hidden transition-colors duration-200 ${
                   isActiveRelease
-                    ? 'border-[#5B1818] hover:border-[#DC2626]'
-                    : 'border-[#222228] hover:border-[#3A3A44]'
+                    ? 'border-[#7F1D1D] hover:border-[#DC2626] surface-specular'
+                    : 'border-white/[0.08] hover:border-white/20'
                 }`}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -100,24 +100,24 @@ export function PortfolioSection() {
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs mb-3">
                         <span
                           className={`font-semibold ${
-                            isActiveRelease ? 'text-[#EF4444]' : 'text-[#A1A1AA]'
+                            isActiveRelease ? 'text-[#EF4444]' : 'text-white/60'
                           }`}
                         >
                           {product.stageLabel}
                         </span>
-                        <span aria-hidden="true" className="text-[#52525B]">·</span>
-                        <span className="text-[#8F8F99]">{product.platform}</span>
-                        <span aria-hidden="true" className="text-[#52525B]">·</span>
-                        <span className="text-[#8F8F99]">{product.lastUpdated}</span>
+                        <span aria-hidden="true" className="text-white/25">·</span>
+                        <span className="text-white/50">{product.platform}</span>
+                        <span aria-hidden="true" className="text-white/25">·</span>
+                        <span className="text-white/50">{product.lastUpdated}</span>
                       </div>
 
                       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-                        <h3 className="font-display text-2xl sm:text-[26px] font-bold text-[#F4F4F5] tracking-tight">
+                        <h3 className="font-display text-2xl sm:text-[26px] font-bold text-white tracking-tight">
                           {product.name}
                         </h3>
 
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs text-[#A1A1AA] break-all">
+                          <span className="font-mono text-xs text-white/60 break-all">
                             {product.packageId}
                           </span>
                           {isActiveRelease && (
@@ -125,7 +125,7 @@ export function PortfolioSection() {
                               type="button"
                               onClick={() => handleCopy(product.id, product.packageId)}
                               aria-label={`Copy package ID for ${product.name}`}
-                              className="p-1 text-[#A1A1AA] hover:text-[#EF4444] transition-colors cursor-pointer"
+                              className="p-1 text-white/55 hover:text-[#EF4444] transition-colors cursor-pointer"
                             >
                               {copiedKey === product.id ? (
                                 <Check className="w-3.5 h-3.5 text-[#EF4444]" aria-hidden="true" />
@@ -137,11 +137,11 @@ export function PortfolioSection() {
                         </div>
                       </div>
 
-                      <p className="text-sm sm:text-[15px] text-[#B4B4BC] leading-[1.68] mb-6 max-w-3xl">
+                      <p className="text-sm sm:text-[15px] text-white/65 leading-[1.68] mb-6 max-w-3xl">
                         {product.summary}
                       </p>
 
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-[#D4D4D8] mb-6">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-white/80 mb-6">
                         {product.details.map((point) => (
                           <li key={point} className="flex items-start gap-2.5">
                             <span
@@ -157,10 +157,10 @@ export function PortfolioSection() {
                     </div>
 
                     {product.metrics && (
-                      <div className="pt-5 border-t border-[#1F1F26] grid grid-cols-2 sm:grid-cols-5 gap-4">
+                      <div className="pt-5 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-5 gap-4">
                         {product.metrics.map((metric) => (
                           <div key={metric.label} className="min-w-0">
-                            <p className="text-[11px] text-[#8F8F99] mb-1 truncate">
+                            <p className="text-[11px] text-white/45 mb-1 truncate">
                               {metric.label}
                             </p>
                             <p
@@ -168,7 +168,7 @@ export function PortfolioSection() {
                                 metric.label === 'Release Track' ||
                                 metric.label === 'Device First Opens (28d)'
                                   ? 'text-[#EF4444]'
-                                  : 'text-[#F4F4F5]'
+                                  : 'text-white'
                               }`}
                             >
                               {metric.value}
@@ -180,15 +180,15 @@ export function PortfolioSection() {
                   </div>
 
                   {product.image && (
-                    <div className="lg:col-span-5 relative min-h-[240px] border-t lg:border-t-0 lg:border-l border-[#222228] bg-[#0D0D10]">
+                    <div className="lg:col-span-5 relative min-h-[240px] border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[#0A0A0D] overflow-hidden group">
                       <ResilientImage
                         src={product.image}
                         alt={product.imageAlt ?? product.name}
                         fallbackTitle={product.name}
                         fallbackSubtitle={product.packageId}
-                        className="w-full h-full object-cover lg:h-full"
+                        className="w-full h-full object-cover lg:h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#111114]/75 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F13]/75 via-transparent to-transparent pointer-events-none" />
                     </div>
                   )}
                 </div>
@@ -198,13 +198,13 @@ export function PortfolioSection() {
         </div>
 
         {/* Verified Google Play Console Corporate Registry */}
-        <div className="bg-[#111114] border border-[#222228] rounded-lg overflow-hidden">
-          <div className="px-6 sm:px-8 py-5 border-b border-[#222228] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="bg-[#0F0F13] border border-white/[0.08] rounded-lg overflow-hidden surface-specular">
+          <div className="px-6 sm:px-8 py-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="font-display text-lg font-bold text-[#F4F4F5]">
+              <h3 className="font-display text-lg font-bold text-white">
                 Verified Google Play Console Developer Record
               </h3>
-              <p className="text-xs text-[#8F8F99] mt-0.5">
+              <p className="text-xs text-white/50 mt-0.5">
                 Mensch Inc · Official account status & 28-day Console snapshot
               </p>
             </div>
@@ -213,18 +213,18 @@ export function PortfolioSection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#1E1E24]">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
             {[CONSOLE_REGISTRY_ROWS.slice(0, 6), CONSOLE_REGISTRY_ROWS.slice(6)].map(
               (group, groupIndex) => (
-                <div key={groupIndex} className="divide-y divide-[#1D1D23]">
+                <div key={groupIndex} className="divide-y divide-white/[0.06]">
                   {group.map((row) => (
                     <div
                       key={row.field}
                       className="px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-[#D4D4D8]">{row.field}</p>
-                        <p className="text-xs text-[#7F7F8A]">{row.note}</p>
+                        <p className="text-sm font-medium text-white/85">{row.field}</p>
+                        <p className="text-xs text-white/45">{row.note}</p>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
@@ -234,7 +234,7 @@ export function PortfolioSection() {
                             row.field === 'Active Testing Application' ||
                             row.field === 'Device First Opens (28d)'
                               ? 'text-[#EF4444] font-semibold'
-                              : 'text-[#F4F4F5]'
+                              : 'text-white'
                           }`}
                         >
                           {row.value}
@@ -245,7 +245,7 @@ export function PortfolioSection() {
                             type="button"
                             onClick={() => handleCopy(row.field, row.value)}
                             aria-label={`Copy ${row.field}`}
-                            className="p-1.5 text-[#A1A1AA] hover:text-[#EF4444] rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-white/50 hover:text-[#EF4444] rounded transition-colors cursor-pointer"
                           >
                             {copiedKey === row.field ? (
                               <Check className="w-3.5 h-3.5 text-[#EF4444]" aria-hidden="true" />

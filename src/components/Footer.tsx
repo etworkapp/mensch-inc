@@ -2,25 +2,26 @@ import { COMPANY_IDENTITY, type LegalDocKey } from '../data/companyData';
 
 interface FooterProps {
   onOpenLegal: (doc: LegalDocKey) => void;
+  onOpenCommandPalette: () => void;
 }
 
-export function Footer({ onOpenLegal }: FooterProps) {
+export function Footer({ onOpenLegal, onOpenCommandPalette }: FooterProps) {
   return (
-    <footer className="border-t border-[#1E1E24] bg-[#070709] py-12">
+    <footer className="border-t border-white/[0.08] bg-[#050507] py-12">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#1A1A20]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/[0.08]">
           <div>
             <a
               href="#about"
-              className="font-display text-lg font-bold tracking-tight text-[#F4F4F5] hover:text-[#EF4444] transition-colors"
+              className="font-display text-lg font-bold tracking-tight text-white hover:text-[#EF4444] transition-colors"
             >
               Mensch <span className="text-[#EF4444]">Inc</span>
             </a>
-            <p className="text-xs text-[#8F8F99] mt-1.5">
+            <p className="text-xs text-white/50 mt-1.5">
               {COMPANY_IDENTITY.legalClassification} ·{' '}
               <a
                 href={`mailto:${COMPANY_IDENTITY.contactEmail}`}
-                className="font-mono text-[#D4D4D8] hover:text-[#EF4444] transition-colors break-all"
+                className="font-mono text-white/80 hover:text-[#EF4444] transition-colors break-all"
               >
                 {COMPANY_IDENTITY.contactEmail}
               </a>
@@ -29,7 +30,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#A1A1AA]"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/60"
           >
             <a href="#about" className="hover:text-[#EF4444] transition-colors whitespace-nowrap">
               About
@@ -52,12 +53,25 @@ export function Footer({ onOpenLegal }: FooterProps) {
           </nav>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#7F7F8A]">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-white/45">
           <p className="font-mono tabular-nums">
             © 2026 {COMPANY_IDENTITY.name} · All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="font-mono hover:text-[#EF4444] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Quick Jump (⌘K)
+            </button>
+            <a
+              href="./privacy.html"
+              className="hover:text-[#EF4444] transition-colors whitespace-nowrap"
+            >
+              Privacy Page
+            </a>
             <button
               type="button"
               onClick={() => onOpenLegal('privacy')}
@@ -70,7 +84,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
               onClick={() => onOpenLegal('distribution')}
               className="hover:text-[#EF4444] transition-colors cursor-pointer whitespace-nowrap"
             >
-              Developer Distribution Notice
+              Distribution Notice
             </button>
             <button
               type="button"
