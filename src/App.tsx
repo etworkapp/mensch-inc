@@ -15,6 +15,7 @@ import { Footer } from './components/Footer';
 import { LegalModal } from './components/LegalModal';
 import { EngineeringBriefModal } from './components/EngineeringBriefModal';
 import { CommandPalette } from './components/CommandPalette';
+import { ChatAssistantWidget } from './components/ChatAssistantWidget';
 import type { EngineeringBrief, LegalDocKey } from './data/companyData';
 
 export default function App() {
@@ -89,6 +90,8 @@ export default function App() {
         onNavigate={scrollToSection}
         onOpenLegal={setActiveLegalDoc}
       />
+
+      <ChatAssistantWidget onNavigate={scrollToSection} />
     </div>
   );
 }
